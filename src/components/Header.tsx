@@ -61,7 +61,7 @@ export function Header({
             </span>
             <span className="hidden h-px w-8 bg-[#1A1A1A]/40 sm:inline-block" />
             <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-[#6C6863]">
-              Roll No: {APP_CONFIG.rollNumber}
+              Enrollment Number: {APP_CONFIG.rollNumber}
             </span>
           </div>
 
