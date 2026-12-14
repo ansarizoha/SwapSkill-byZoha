@@ -351,12 +351,16 @@ export function MentorDeskView({
                           {formatTimeRange(booking.startTime, booking.endTime)}
                         </span>
                         <span className="font-medium text-[#1A1A1A]">
-                          +{booking.creditCost} cr on completion
+                          {booking.status === 'Completed'
+                            ? `+${booking.creditCost} cr earned`
+                            : booking.status === 'Cancelled'
+                              ? 'Cancelled (no payout)'
+                              : `+${booking.creditCost} cr on completion`}
                         </span>
                       </div>
                     </div>
 
-                    {booking.status === 'Booked' && (
+                    {booking.status === 'Booked' ? (
                       <div className="flex flex-col items-start gap-2 sm:items-end">
                         <EditorialButton
                           variant={hasStarted ? 'primary' : 'secondary'}
@@ -370,6 +374,20 @@ export function MentorDeskView({
                             Available after start
                           </span>
                         )}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-start gap-1 sm:items-end">
+                        <span
+                          className={`border px-4 py-2 text-[10px] font-medium uppercase tracking-[0.25em] ${
+                            booking.status === 'Completed'
+                              ? 'border-[#D4AF37] bg-[#1A1A1A] text-[#F9F8F6]'
+                              : 'border-[#1A1A1A]/20 bg-[#EBE5DE] text-[#6C6863]'
+                          }`}
+                        >
+                          {booking.status === 'Completed'
+                            ? `Completed · +${booking.creditCost} cr`
+                            : 'Cancelled'}
+                        </span>
                       </div>
                     )}
                   </EditorialCard>
