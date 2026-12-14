@@ -290,13 +290,23 @@ export function MentorDeskView({
 
         {/* Incoming Bookings List */}
         <div className="space-y-8 border-t border-[#1A1A1A] pt-8 lg:col-span-7">
-          <div className="flex items-baseline justify-between">
-            <h2 className="font-editorial text-2xl font-normal text-[#1A1A1A]">
-              Incoming <span className="italic text-[#D4AF37]">Bookings</span>
-            </h2>
-            <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#6C6863]">
-              {incomingBookings.length} total
-            </span>
+          <div>
+            <div className="flex items-baseline justify-between">
+              <h2 className="font-editorial text-2xl font-normal text-[#1A1A1A]">
+                Incoming <span className="italic text-[#D4AF37]">Bookings</span>
+              </h2>
+              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#6C6863]">
+                {incomingBookings.length} total
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-[#6C6863]">
+              Showing sessions mentored by{' '}
+              <strong className="font-medium text-[#1A1A1A]">
+                {activeMember.name}
+              </strong>
+              . Switch the Member selector in the header to view another
+              mentor&apos;s incoming bookings.
+            </p>
           </div>
 
           {incomingBookings.length === 0 ? (
