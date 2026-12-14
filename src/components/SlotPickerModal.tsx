@@ -8,6 +8,7 @@ interface SlotPickerModalProps {
   offer: SkillOffer;
   mentor: Member | undefined;
   learnerBalance: number;
+  isOwnOffer?: boolean;
   onClose: () => void;
   onConfirmBook: (offerId: string, slotId: string) => string | null;
 }
@@ -16,6 +17,7 @@ export function SlotPickerModal({
   offer,
   mentor,
   learnerBalance,
+  isOwnOffer = false,
   onClose,
   onConfirmBook,
 }: SlotPickerModalProps) {
@@ -144,6 +146,13 @@ export function SlotPickerModal({
             </div>
           )}
         </div>
+
+        {isOwnOffer && !error && (
+          <div className="mt-5 border-l-2 border-[#D4AF37] bg-[#EBE5DE] px-4 py-3 text-sm text-[#1A1A1A]">
+            This is your own skill offer. You can view your scheduled slots
+            above, but self-booking is not allowed.
+          </div>
+        )}
 
         {error && (
           <div

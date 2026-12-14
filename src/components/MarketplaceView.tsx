@@ -18,7 +18,6 @@ interface MarketplaceViewProps {
   members: Member[];
   activeMemberId: string;
   onSelectOffer: (offer: SkillOffer) => void;
-  onSelfBookAttempt: () => void;
 }
 
 export function MarketplaceView({
@@ -26,7 +25,6 @@ export function MarketplaceView({
   members,
   activeMemberId,
   onSelectOffer,
-  onSelfBookAttempt,
 }: MarketplaceViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -287,9 +285,9 @@ export function MarketplaceView({
                     <EditorialButton
                       variant="secondary"
                       size="sm"
-                      onClick={onSelfBookAttempt}
+                      onClick={() => onSelectOffer(offer)}
                     >
-                      Your Offer
+                      View Offer
                     </EditorialButton>
                   ) : (
                     <EditorialButton

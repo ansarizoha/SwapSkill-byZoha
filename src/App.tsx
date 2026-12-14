@@ -216,7 +216,7 @@ export function App() {
         {toast && (
           <div
             role="status"
-            className={`animate-editorial-in mb-10 flex items-center justify-between gap-4 border-l-4 px-6 py-4 text-sm ${
+            className={`animate-editorial-in fixed right-6 bottom-6 z-50 flex max-w-md items-center justify-between gap-4 border-l-4 px-6 py-4 text-sm shadow-[0_8px_32px_rgba(0,0,0,0.18)] ${
               toast.type === 'success'
                 ? 'border-[#D4AF37] bg-[#1A1A1A] text-[#F9F8F6]'
                 : 'border-[#1A1A1A] bg-[#EBE5DE] text-[#1A1A1A]'
@@ -282,12 +282,6 @@ export function App() {
             members={state.members}
             activeMemberId={activeMember.id}
             onSelectOffer={(offer) => setSelectedOffer(offer)}
-            onSelfBookAttempt={() =>
-              setToast({
-                type: 'error',
-                text: 'You cannot book your own skill offer.',
-              })
-            }
           />
         )}
 
@@ -337,6 +331,7 @@ export function App() {
           offer={selectedOffer}
           mentor={state.members.find((m) => m.id === selectedOffer.mentorId)}
           learnerBalance={getMemberBalance(state.ledger, activeMember.id)}
+          isOwnOffer={selectedOffer.mentorId === activeMember.id}
           onClose={() => setSelectedOffer(null)}
           onConfirmBook={handleConfirmBook}
         />
